@@ -1,0 +1,6 @@
+# Run the weather pipeline every hour, logging to a file.
+# Install with:  crontab -e   then paste (edit the paths).
+0 * * * * cd /srv/data-pipeline && PYTHONPATH=src /usr/bin/python3 -m pipeline.run >> /var/log/pipeline.log 2>&1
+
+# Rebuild the dashboard once a day at 06:00.
+0 6 * * * cd /srv/data-pipeline && PYTHONPATH=src /usr/bin/python3 scripts/build_dashboard.py >> /var/log/pipeline.log 2>&1
